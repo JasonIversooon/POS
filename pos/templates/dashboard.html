@@ -6,6 +6,20 @@
 
 {% block content %}
   <h3 class="text-center">Dashboard</h3>
+  {% if customer %}
+  <div class="alert alert-info text-center">
+    Your Customer ID: <strong>{{ customer.identity }}</strong><br/>
+    Use this ID when billing or generating invoices.<br/>
+    <strong>Balance:</strong> ${{ customer.balance }}
+  </div>
+  <div class="text-center mb-3">
+    <a href="{% url 'topup' %}" class="btn btn-success">Top Up Balance</a>
+  </div>
+  {% else %}
+  <div class="alert alert-warning text-center">
+    No customer profile linked to this account yet. Ask a staff user to create one.
+  </div>
+  {% endif %}
  <div class="row">
 
   <div class="container">

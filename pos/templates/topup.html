@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>Top-up Account</title>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h3 class="text-center">Top-up Account</h3>
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <form method="post"> {% csrf_token %}
+            <div class="form-group">
+              <label for="customer_id">Customer ID</label>
+              <input id="customer_id" name="customer_id" class="form-control" value="{{ initial.customer_id }}" />
+            </div>
+            <div class="form-group">
+              <label for="amount">Amount</label>
+              <input id="amount" name="amount" class="form-control" placeholder="Enter amount to top up" autocomplete="off" />
+              <small class="form-text text-muted">Maximum allowed: 99,999.99</small>
+            </div>
+            <div class="d-flex justify-content-between">
+              <a class="btn btn-secondary" href="{% url 'billing' %}">Back</a>
+              <button class="btn btn-primary" type="submit">Top-up</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// Format amount input with commas and 2 decimals
+document.addEventListener('DOMContentLoaded', function() {
+  var amountInput = document.getElementById('amount');
+  if (amountInput) {
+    amountInput.addEventListener('input', function(e) {
+      let value = amountInput.value.replace(/[^\d.]/g, '');
+      if (value) {
+        // Only allow one decimal point
+        let parts = value.split('.');
+        let intPart = parts[0].replace(/^0+(?!$)/, '');
+        let decPart = parts[1] ? parts[1].slice(0,2) : '';
+        intPart = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        amountInput.value = decPart ? intPart + '.' + decPart : intPart;
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

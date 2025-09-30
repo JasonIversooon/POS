@@ -2,10 +2,13 @@ from django.shortcuts import render
 from decimal import Decimal
 from pos.models import Product, Customer, Order, OrderItem
 from .forms import CustomerLookupForm
+from django.contrib.auth.decorators import login_required
 
+@login_required
 def invoice_dashboard(request):
     return render(request, 'invoice_dashboard.html')
 
+@login_required
 def customer_invoice(request):
     if request.method != 'POST':
         form = CustomerLookupForm()

@@ -32,6 +32,9 @@ A lightweight Point of Sale (POS) and basic invoicing system built with Django. 
 - Basic invoice generation listing all successful orders per customer.
 - Quantity consolidation (multiple clicks of the same product become one line item internally).
 - Form-based validation for customer lookup in both billing and invoice flows.
+ - User authentication (register/login/logout) via Django auth.
+ - Staff-only management pages for customers & products.
+ - Audit field `Order.processed_by` storing which staff user processed an order.
 
 ---
 ## Tech Stack
@@ -69,6 +72,7 @@ SimplePOS-django/
 | Customer | Buyer with stored balance | `identity` (PK), `name`, `balance`, `photo` |
 | Order | Purchase attempt | `customer`, `total_price`, `success`, `timestamp` |
 | OrderItem | Specific product in an order | `order`, `product`, `quantity`, `price_at_purchase`, `timestamp` |
+| (Added) Order.processed_by | Staff user who processed order | FK to `auth.User` (nullable) |
 
 ### Notes
 - `price_at_purchase` preserves historical pricing if a product's price later changes.
@@ -108,7 +112,7 @@ pip install -r requirements.txt
 
 ### 2. Run Migrations
 ```
-python manage.py makemigrations
+python manage.py makemigrations pos
 python manage.py migrate
 ```
 
@@ -122,6 +126,24 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 Visit: http://127.0.0.1:8000/
+
+Login & Registration:
+- Visit `/accounts/register/` to create a user (auto logs in) or `/accounts/login/` to sign in.
+- Logout at `/accounts/logout/`.
+
+Staff Management Pages (requires `is_staff=True`):
+- List Customers: `/manage/customers/`
+- Add Customer: `/manage/customers/new/`
+- List Products: `/manage/products/`
+- Add Product: `/manage/products/new/`
+
+Mark a user staff via admin (`/admin/`) or shell:
+```python
+from django.contrib.auth.models import User
+u = User.objects.get(username='alice')
+u.is_staff = True
+u.save()
+```
 
 ---
 ## Environment & Configuration

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}<title>Staff Dashboard - POS System</title>{% endblock %}
+{% block content %}
+<h3 class="text-center">Staff/Management Dashboard</h3>
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card mb-3">
+      <div class="card-header">Customer Management</div>
+      <div class="card-body">
+        <a href="{% url 'customers_list' %}" class="btn btn-primary">List Customers</a>
+        <a href="{% url 'customer_create' %}" class="btn btn-success">Add Customer</a>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-header">Product Management</div>
+      <div class="card-body">
+        <a href="{% url 'products_list' %}" class="btn btn-primary">List Products</a>
+        <a href="{% url 'product_create' %}" class="btn btn-success">Add Product</a>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-header">Top Up Customer Balance</div>
+      <div class="card-body">
+        <a href="{% url 'topup' %}" class="btn btn-warning">Top Up Any Customer</a>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-header">Other</div>
+      <div class="card-body">
+        <a href="/admin/" class="btn btn-secondary">Django Admin Panel</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
