@@ -1,0 +1,19 @@
+#############################################
+# Project Dependencies
+# Pinned versions for reproducibility.
+# Django upgraded from 2.1 (EOL) -> 4.2 LTS.
+# Adjust if deploying where a different Python/Django matrix is required.
+#############################################
+
+Django==4.2.11          # LTS release (replace with latest 4.2.x if newer)
+Pillow==10.4.0          # Image handling for customer photos
+pytz==2024.1            # Timezone support (Django bundles zoneinfo on 3.9+, still used sometimes)
+sqlparse==0.5.1         # Django dependency (explicitly pin for stability)
+
+# Optional / recommended utilities (uncomment if needed):
+# django-debug-toolbar==4.4.6   # Debugging in development
+python-dotenv==1.0.1            # Environment variable management (.env)
+# gunicorn==22.0.0              # WSGI server for production
+
+# Security (run 'pip install --upgrade pip' regularly)
+

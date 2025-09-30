@@ -1,0 +1,101 @@
+# ---- Python / Django Standard Ignores ----
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.env
+.venv
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+pytest_cache/
+.pytest_cache/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# Django stuff:
+*.log
+local_settings.py
+# SQLite DB (keep out of VCS; generate via migrations)
+db.sqlite3
+# If using PostgreSQL/MySQL config files locally
+*.pgpass
+
+# Media & collected static (user-uploaded or generated)
+media/
+# Collected static root (STATIC_ROOT). Keep source static in apps.
+static/
+
+# If you want to commit an empty media/ directory, use a .gitkeep inside and remove media/ above.
+# Remove "static/" ignore if you plan to version control built/collected assets (usually you don't for Django).
+
+# VS Code / IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+._*
+
+# Python dotenv
+.env.local
+.env.*.local
+*.env
+
+# Logs & debug
+logs/
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+
+# Migrations: KEEP THEM (do not ignore). Uncomment below ONLY if you intentionally exclude.
+# */migrations/*
+# !*/migrations/__init__.py
+
+# Security: Never commit secrets. Add names here if you create them.
+# secrets.json
+# config.yaml
+
